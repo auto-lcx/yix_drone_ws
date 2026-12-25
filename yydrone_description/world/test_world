@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<!-- AR码模型：box作为基座，figure贴图面附着在box上 -->
+<sdf version="1.7">
+ <model name="ar_marker_with_base">
+  <!-- 模型整体位置，可根据需要调整 -->
+  <pose>0 0 0 0 0 0</pose>
+  <static>true</static>
+
+  <!-- 基座盒子，提供一定厚度 -->
+  <link name="box_link">
+    <pose>0 0 0.05 0 0 0</pose>  <!-- 盒子中心抬高，使顶部在 z=0.1 处 -->
+    <collision name="collision">
+      <geometry>
+        <box>
+          <size>0.22 0.22 0.1</size>  <!-- 比AR码稍大，厚度0.1米 -->
+        </box>
+      </geometry>
+    </collision>
+    <visual name="visual">
+      <geometry>
+        <box>
+          <size>0.22 0.22 0.1</size>
+        </box>
+      </geometry>
+      <material>
+        <ambient>0.5 0.5 0.5 1</ambient>
+        <diffuse>0.5 0.5 0.5 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+  </link>
+
+  <!-- AR码贴图薄片，厚度极薄，附着在盒子顶部 -->
+  <link name="figure_link">
+    <pose>0 0 0.1 0 0 0</pose>  <!-- 位于盒子顶部 (盒子中心在0.05, 顶部在0.1) -->
+    <visual name="visual">
+      <geometry>
+        <box>
+          <size>0.2 0.2 0.001</size>  <!-- 20cm×20cm，极薄 -->
+        </box>
+      </geometry>
+      <material>
+        <diffuse>1 1 1 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+        <texture>
+          <!-- 使用绝对路径指向图片，请确认路径正确 -->
+          <uri>file:///home/lcx/drone_ws/src/yydrone_description/meshes/4_4_50_1.png</uri>
+        </texture>
+      </material>
+    </visual>
+    <!-- 可选的碰撞（如果不需要，可以省略） -->
+    <collision name="collision">
+      <geometry>
+        <box>
+          <size>0.2 0.2 0.001</size>
+        </box>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- 固定关节：将 figure_link 固定在 box_link 上 -->
+  <joint name="figure_to_box" type="fixed">
+    <parent>box_link</parent>
+    <child>figure_link</child>
+    <!-- 因为两个 link 的 pose 已经相对模型原点放置，关节原点可保持默认(0 0 0) -->
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+ </model>
+</sdf>

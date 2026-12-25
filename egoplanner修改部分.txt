@@ -1,0 +1,21 @@
+advanced_param_launch.py
+	odometry_topic: odom->Odometry
+	cloud_topic: cloud->cloud_registered
+	flight_tpye: default=2 -> 1
+single_run_in_sim.launch.py
+	注释map_generator_node节点
+	注释gazebo_launch节点
+	注释simulator_include节点
+ego_replan_fsm.cpp
+	odom_world->Odometry
+	void EGOReplanFSM::waypointCallback新增目标显示
+	visualization->displayGoalPoint(
+	Eigen::Vector4d(1.0,0.0,0.0,1.0) //红色
+	0.2
+	0);
+planning_visualization.cpp
+	frame_id:world->map
+grid_map.cpp
+	odom_sub:grid_map:odom->Odometry
+	indep_cloud_sub:grid_map/cloud->cloud_registered
+	
